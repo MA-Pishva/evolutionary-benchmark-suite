@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evolutionary-benchmark-suite"
+version = "0.1.0"
+description = "FE-budgeted benchmark suite comparing GA, PSO, CSO, and SFLA on standard continuous optimization functions with statistical tests and 2D/3D population animations."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.0.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "Pillow>=10.0.0",
+    "imageio>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+evo-bench = "evolutionary_benchmark.cli:main"
+
+[tool.setuptools]
+packages = [
+    "evolutionary_benchmark",
+    "evolutionary_benchmark.algorithms",
+    "evolutionary_benchmark.analysis",
+    "evolutionary_benchmark.problems",
+    "evolutionary_benchmark.tracking",
+]
+
+[tool.setuptools.package-dir]
+evolutionary_benchmark = "src"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
